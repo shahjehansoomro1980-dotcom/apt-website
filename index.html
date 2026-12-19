@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,12 +11,17 @@ body{font-family:Arial,sans-serif;background:lightblue;margin:0;padding:15px;col
 .container{max-width:850px;margin:15px auto;background:#fff;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0002}
 h1,h2,h3{text-align:center}h1{color:#075985;margin-top:5px}
 .subtitle{text-align:center;color:#475569;margin-top:-8px}
-input,button{font:inherit}input[type=text]{width:100%;padding:12px;border:1px solid #94a3b8;border-radius:7px;margin:7px 0 14px}
+input,button{font:inherit}
+input[type=text]{width:100%;padding:12px;border:1px solid #94a3b8;border-radius:7px;margin:7px 0 14px}
 button{border:0;border-radius:7px;padding:11px 17px;background:#075985;color:white;cursor:pointer;margin:5px}
-button:hover{background:#0c4a6e}button:disabled{background:#94a3b8;cursor:not-allowed}
-.secondary{background:#475569}.option{display:block;text-align:left;width:100%;background:#f1f5f9;color:#17212b;border:1px solid #cbd5e1;margin:9px 0;padding:13px;white-space:normal}
+button:hover{background:#0c4a6e}
+button:disabled{background:#94a3b8;cursor:not-allowed}
+.secondary{background:#475569}
+.option{display:block;text-align:left;width:100%;background:#f1f5f9;color:#17212b;border:1px solid #cbd5e1;margin:9px 0;padding:13px;white-space:normal}
 .option.selected{background:#dbeafe;border:2px solid #0284c7}
-.center{text-align:center}.small{font-size:13px;color:#64748b}.hidden{display:none}
+.center{text-align:center}
+.small{font-size:13px;color:#64748b}
+.hidden{display:none}
 .nav{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
 .topbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:bold;margin:12px 0}
 .progress{height:10px;background:#e2e8f0;border-radius:10px;overflow:hidden;margin:12px 0}
@@ -25,36 +31,99 @@ button:hover{background:#0c4a6e}button:disabled{background:#94a3b8;cursor:not-al
 .scoregrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
 .scorecard{background:#f1f5f9;border-radius:8px;padding:13px;text-align:center}
 .scorecard strong{display:block;font-size:23px;color:#075985;margin-top:5px}
-.reviewitem{border-bottom:1px solid #cbd5e1;padding:12px 0;text-align:left}.pass{color:#15803d;font-weight:bold}.fail{color:#b91c1c;font-weight:bold}
+.reviewitem{border-bottom:1px solid #cbd5e1;padding:12px 0;text-align:left}
+.pass{color:#15803d;font-weight:bold}
+.fail{color:#b91c1c;font-weight:bold}
 .tag{display:inline-block;background:#e0f2fe;color:#075985;border-radius:5px;padding:4px 8px;font-size:12px;font-weight:bold}
-@media(max-width:600px){.container{padding:15px}.question{font-size:17px}.topbar{font-size:14px}}
+
+/* Home button */
+.home-btn{
+display:inline-block;
+padding:11px 25px;
+background:#172b55;
+color:white;
+text-decoration:none;
+border-radius:7px;
+font-weight:bold;
+margin:12px 5px;
+}
+.home-btn:hover{background:#075985}
+
+@media(max-width:600px){
+.container{padding:15px}
+.question{font-size:17px}
+.topbar{font-size:14px}
+}
 </style>
 </head>
 <body>
+
 <div class="container" id="home">
 <h1>Accounting Proficiency Test (APT)</h1>
 <p class="subtitle">Accounting Theory and Practical Knowledge</p>
 <p>This test evaluates accounting and finance knowledge for students pursuing ACCA, CA and MBA studies. Topics include introductory accounting, financial accounting, management accounting, financial management, economics, balance of payments, current account deficits and surpluses, fiscal years, financial statements, costing, budgeting and financial analysis.</p>
-<label>Candidate Name</label><input id="candidate" type="text" placeholder="Enter your full name">
-<label>Class / Qualification</label><input id="candidateClass" type="text" placeholder="e.g. ACCA, CA, MBA, B.Com">
-<div class="center"><button onclick="startTest('Beginner')">Beginner APT</button><button onclick="startTest('Advanced')">Advanced APT</button></div>
+
+<label>Candidate Name</label>
+<input id="candidate" type="text" placeholder="Enter your full name">
+
+<label>Class / Qualification</label>
+<input id="candidateClass" type="text" placeholder="e.g. ACCA, CA, MBA, B.Com">
+
+<div class="center">
+<button onclick="startTest('Beginner')">Beginner APT</button>
+<button onclick="startTest('Advanced')">Advanced APT</button>
+</div>
+
 <p class="small center">Each test contains 20 randomly selected questions: 16 theory questions and 4 practical questions; formula-based questions are excluded. Each question carries equal marks. Time limit: 30 minutes. Each level has a bank of 100 questions.</p>
+
+<div class="center">
+<a class="home-btn" href="https://testing-hub-ruddy.vercel.app/">🏠 Home</a>
 </div>
+</div>
+
 <div class="container hidden" id="test">
-<h1>APT</h1><div class="topbar"><span id="levelLabel"></span><span id="typeLabel"></span><span id="timer">30:00</span></div>
-<div class="progress"><div id="progressFill"></div></div><div id="questionArea"></div>
-<div class="nav"><button class="secondary" id="prevBtn" onclick="moveQuestion(-1)">Previous</button><span id="questionCount"></span><button id="nextBtn" onclick="moveQuestion(1)">Next</button></div>
-<div class="center"><button class="secondary" onclick="finishTest(false)">Submit Test</button></div>
+<h1>APT</h1>
+<div class="topbar">
+<span id="levelLabel"></span>
+<span id="typeLabel"></span>
+<span id="timer">30:00</span>
 </div>
+<div class="progress"><div id="progressFill"></div></div>
+<div id="questionArea"></div>
+<div class="nav">
+<button class="secondary" id="prevBtn" onclick="moveQuestion(-1)">Previous</button>
+<span id="questionCount"></span>
+<button id="nextBtn" onclick="moveQuestion(1)">Next</button>
+</div>
+<div class="center">
+<button class="secondary" onclick="finishTest(false)">Submit Test</button>
+</div>
+</div>
+
 <div class="container hidden" id="results">
-<h1>APT Result</h1><div id="candidateInfo" class="center"></div><h2 id="overallScore"></h2><div id="assessment" class="center"></div>
-<h3>Section Scores</h3><div class="scoregrid" id="scoreGrid"></div>
-<div class="center"><button onclick="showReview()">Review Answers</button><button onclick="location.reload()">Take Another Test</button></div><div id="review" class="hidden"></div>
+<h1>APT Result</h1>
+<div id="candidateInfo" class="center"></div>
+<h2 id="overallScore"></h2>
+<div id="assessment" class="center"></div>
+<h3>Section Scores</h3>
+<div class="scoregrid" id="scoreGrid"></div>
+
+<div class="center">
+<button onclick="showReview()">Review Answers</button>
+<button onclick="location.reload()">Take Another Test</button>
 </div>
+<div id="review" class="hidden"></div>
+
+<div class="center">
+<a class="home-btn" href="https://testing-hub-ruddy.vercel.app/">🏠 Home</a>
+</div>
+</div>
+
 <script>
 const T='Theory',P='Practical';
 const q=(s,a,b,c,d,ans,type,code='')=>({s,o:[a,b,c,d],ans,type,code});
 const makeTheory=(rows)=>rows.map(r=>q(...r,T));
+
 const beginnerTheory=[
 ['What is accounting?','The process of identifying, recording, classifying and summarising financial transactions','Only the payment of tax','A method of selling goods','A process of hiring employees',0],
 ['Which is the primary purpose of financial accounting?','To prepare information for external users','To set employee working hours','To design products','To advertise services',0],
@@ -63,7 +132,7 @@ const beginnerTheory=[
 ['What is an asset?','A present economic resource controlled by an entity','An amount owed to a supplier','An owner withdrawal','A business expense only',0],
 ['What is a liability?','A resource owned by the business','A present obligation to transfer an economic resource','Revenue earned','Owner capital only',1],
 ['What is owner’s equity?','Assets less liabilities','Liabilities less assets','Revenue less cash','Expenses plus liabilities',0],
-['Which equation is the basic accounting equation?','Assets = Liabilities + Equity','Assets = Revenue + Expenses','Equity = Assets + Revenue','Liabilities = Assets + Expenses',0],
+['Which is the basic accounting equation?','Assets = Liabilities + Equity','Assets = Revenue + Expenses','Equity = Assets + Revenue','Liabilities = Assets + Expenses',0],
 ['What is revenue?','Income earned from ordinary business activities','Cash introduced by the owner','A loan received','An expense paid in advance',0],
 ['What is an expense?','A cost incurred in earning revenue','An amount invested by owners','A liability converted into equity','A customer balance due',0],
 ['What is bookkeeping?','Systematic recording of financial transactions','Auditing a company only','Preparing economic policy','Managing investments only',0],
@@ -107,33 +176,7 @@ const beginnerTheory=[
 ['What is capital expenditure?','Expenditure to acquire or improve a long-term asset','Routine electricity expense','Monthly office rent','Staff refreshments',0],
 ['What is revenue expenditure?','Day-to-day expenditure incurred in running the business','Purchase of a new factory','Issue of shares','Purchase of a long-term investment',0]
 ];
-const beginnerFormula=[
-['Which formula calculates gross profit?','Revenue − Cost of sales','Assets − Liabilities','Revenue − Tax only','Cash + Inventory',0],
-['Which formula calculates net profit before tax in a simple income statement?','Gross profit − operating expenses + other income − other expenses','Assets + liabilities','Sales + purchases','Cash − receivables',0],
-['Which formula calculates working capital?','Current assets − Current liabilities','Total assets − Equity','Revenue − Expenses','Non-current assets + inventory',0],
-['Which formula calculates the current ratio?','Current assets ÷ Current liabilities','Current liabilities ÷ Equity','Gross profit ÷ Sales','Cash ÷ Non-current assets',0],
-['Which formula calculates the quick ratio?','(Current assets − Inventory) ÷ Current liabilities','Inventory ÷ Current liabilities','Current assets ÷ Total assets','Profit ÷ Revenue',0],
-['Which formula calculates gross profit margin?','Gross profit ÷ Revenue × 100','Net profit ÷ Assets × 100','Revenue ÷ Inventory','Expenses ÷ Revenue',0],
-['Which formula calculates net profit margin?','Net profit ÷ Revenue × 100','Gross profit ÷ Current assets','Revenue ÷ Liabilities','Cash ÷ Sales × 100',0],
-['Which formula calculates return on capital employed (ROCE)?','Operating profit ÷ Capital employed × 100','Revenue ÷ Inventory','Current assets ÷ Current liabilities','Equity ÷ Sales × 100',0],
-['Which formula calculates the accounting equation?','Assets = Liabilities + Equity','Assets = Revenue − Expenses','Equity = Liabilities + Revenue','Liabilities = Expenses − Assets',0],
-['Which formula calculates straight-line annual depreciation?','(Cost − Residual value) ÷ Useful life','Cost × Useful life','Residual value ÷ Cost','Cost + Residual value',0],
-['Which formula calculates cost of goods sold in a basic trading account?','Opening inventory + Purchases − Closing inventory','Closing inventory + Sales','Purchases − Sales','Opening inventory − Purchases',0],
-['Which formula calculates markup on cost?','Gross profit ÷ Cost of sales × 100','Gross profit ÷ Revenue × 100','Revenue ÷ Assets × 100','Cost ÷ Profit × 100',0],
-['Which formula calculates inventory days?','Average inventory ÷ Cost of sales × 365','Sales ÷ Inventory × 12','Inventory ÷ Revenue × 100','Cost of sales ÷ Payables',0],
-['Which formula calculates receivables collection period?','Trade receivables ÷ Credit sales × 365','Credit sales ÷ Payables','Cash ÷ Revenue × 12','Purchases ÷ Receivables',0],
-['Which formula calculates payables payment period?','Trade payables ÷ Credit purchases × 365','Credit purchases ÷ Inventory','Sales ÷ Payables × 365','Cash ÷ Purchases',0],
-['Which formula calculates the break-even point in units?','Fixed costs ÷ Contribution per unit','Sales revenue ÷ Fixed costs','Variable cost ÷ Selling price','Fixed costs × Contribution',0],
-['Which formula calculates contribution per unit?','Selling price per unit − Variable cost per unit','Selling price + Fixed cost','Total fixed cost ÷ Units','Revenue − Tax',0],
-['Which formula calculates margin of safety?','Actual or budgeted sales − Break-even sales','Break-even sales − Fixed costs','Contribution − Variable costs','Profit + Sales',0],
-['Which formula calculates simple interest?','Principal × Rate × Time','Principal ÷ Rate × Time','Principal + Rate + Time','Rate ÷ Principal',0],
-['Which formula calculates total assets?','Current assets + Non-current assets','Liabilities + Expenses','Equity − Liabilities','Revenue + Profit',0],
-['Which formula calculates total equity using the accounting equation?','Assets − Liabilities','Assets + Liabilities','Revenue − Expenses','Cash − Inventory',0],
-['Which formula calculates the debt-to-equity ratio?','Total debt ÷ Total equity','Total equity ÷ Revenue','Profit ÷ Debt','Cash ÷ Liabilities',0],
-['Which formula calculates earnings per share (EPS) in a basic case?','Profit attributable to ordinary shareholders ÷ Weighted average ordinary shares','Revenue ÷ Total assets','Dividend ÷ Sales','Equity ÷ Number of directors',0],
-['Which formula calculates a percentage change?','(New value − Old value) ÷ Old value × 100','Old value ÷ New value × 100','New value − Old value only','New value + Old value',0],
-['Which formula calculates net cash flow?','Cash inflows − Cash outflows','Cash inflows + Cash outflows','Assets − Equity','Profit + Inventory',0]
-];
+
 const beginnerPractical=[
 ['A business has assets of $80,000 and liabilities of $30,000. What is equity?','$50,000','$110,000','$30,000','$80,000',0],
 ['Sales are $12,000 and cost of sales is $7,000. What is gross profit?','$5,000','$19,000','$7,000','$12,000',0],
@@ -161,6 +204,7 @@ const beginnerPractical=[
 ['A business has fixed costs $4,000, selling price $30 and variable cost $10 per unit. Break-even units?','200','400','100','300',0],
 ['A company’s sales rise from $20,000 to $25,000. What is the percentage increase?','25%','20%','5%','125%',0]
 ];
+
 const advancedTheory=[
 ['What is the objective of general-purpose financial reporting under IFRS?','Provide useful financial information to investors, lenders and other creditors','Calculate only corporation tax','Set internal staff targets','Guarantee future profitability',0],
 ['Which qualitative characteristic requires information to be capable of making a difference to decisions?','Relevance','Comparability','Verifiability','Understandability',0],
@@ -213,33 +257,7 @@ const advancedTheory=[
 ['What is the purpose of segment reporting?','Provide information about different business activities or geographical areas','Report only the chief executive’s remuneration','Replace consolidated financial statements','Calculate inventory quantities',0],
 ['What is a going concern material uncertainty?','An uncertainty that may cast significant doubt on the entity’s ability to continue operating','A certainty that the entity will expand','A routine accounting estimate','A type of inventory reserve',0]
 ];
-const advancedFormula=[
-['Which formula is used for NPV?','Σ[Cash flow_t ÷ (1+r)^t] − Initial investment','Initial investment ÷ Annual profit','Revenue − Cost of sales','Profit ÷ Equity',0],
-['Which formula calculates WACC in a simple debt/equity structure?','(E/V × Ke) + (D/V × Kd × (1−T))','Ke + Kd + T','Debt ÷ Equity × Tax','Profit ÷ Capital employed',0],
-['Which formula calculates the current ratio?','Current assets ÷ Current liabilities','Current liabilities ÷ Current assets','Inventory ÷ Payables','Operating profit ÷ Sales',0],
-['Which formula calculates ROCE?','Operating profit ÷ Capital employed × 100','Profit after tax ÷ Revenue × 100','Revenue ÷ Current assets','Equity ÷ Debt',0],
-['Which formula calculates gearing as debt to equity?','Debt ÷ Equity × 100','Equity ÷ Debt × 100','Debt ÷ Revenue × 100','Profit ÷ Debt',0],
-['Which formula calculates interest cover?','Operating profit ÷ Finance costs','Finance costs ÷ Revenue','Profit after tax ÷ Interest','Debt ÷ Operating profit',0],
-['Which formula calculates receivables days?','Trade receivables ÷ Credit sales × 365','Credit sales ÷ Receivables × 365','Payables ÷ Purchases × 365','Inventory ÷ Cost of sales × 365',0],
-['Which formula calculates inventory days?','Average inventory ÷ Cost of sales × 365','Cost of sales ÷ Average inventory','Sales ÷ Inventory × 365','Inventory ÷ Revenue × 100',0],
-['Which formula calculates payables days?','Trade payables ÷ Credit purchases × 365','Credit purchases ÷ Payables × 365','Receivables ÷ Sales × 365','Inventory ÷ Purchases × 12',0],
-['Which formula calculates contribution?','Sales revenue − Variable costs','Sales revenue − Fixed costs only','Profit after tax + Interest','Assets − Liabilities',0],
-['Which formula calculates break-even sales revenue?','Fixed costs ÷ Contribution-to-sales ratio','Fixed costs × Contribution per unit','Sales − Variable costs','Profit ÷ Sales',0],
-['Which formula calculates margin of safety percentage?','(Actual sales − Break-even sales) ÷ Actual sales × 100','Break-even sales ÷ Actual sales × 100','Fixed costs ÷ Sales × 100','Contribution ÷ Fixed costs',0],
-['Which formula calculates a material price variance?','Actual quantity × (Standard price − Actual price)','Standard quantity × (Actual price − Standard price)','Actual quantity × Standard price','Standard quantity − Actual quantity',0],
-['Which formula calculates a material usage variance?','Standard price × (Standard quantity − Actual quantity)','Actual price × (Standard price − Actual price)','Actual quantity × Actual price','Standard price ÷ Actual quantity',0],
-['Which formula calculates labour rate variance?','Actual hours × (Standard rate − Actual rate)','Standard hours × (Actual rate − Standard rate)','Actual hours × Standard rate','Standard hours − Actual hours',0],
-['Which formula calculates labour efficiency variance?','Standard rate × (Standard hours − Actual hours)','Actual rate × (Standard hours − Actual hours)','Actual hours × Actual rate','Standard rate ÷ Actual hours',0],
-['Which formula calculates the annuity present value factor?','[1 − (1+r)^−n] ÷ r','(1+r)^n ÷ r','r ÷ [1 − (1+r)^−n]','n × r',0],
-['Which formula calculates future value of a lump sum?','PV × (1+r)^n','PV ÷ (1+r)^n','PV × r × n','PV − r',0],
-['Which formula calculates simple price-earnings ratio?','Market price per share ÷ Earnings per share','Earnings per share ÷ Dividend per share','Dividend ÷ Market price','Profit ÷ Total assets',0],
-['Which formula calculates dividend yield?','Dividend per share ÷ Market price per share × 100','EPS ÷ Dividend × 100','Dividend ÷ Revenue × 100','Market price ÷ Dividend',0],
-['Which formula calculates basic EPS?','Profit attributable to ordinary shareholders ÷ Weighted average ordinary shares','Revenue ÷ Number of shares','Dividend ÷ Equity','Operating profit ÷ Assets',0],
-['Which formula calculates residual income in a simple performance model?','Controllable profit − Imputed interest charge','Sales − Variable cost','Capital employed ÷ Profit','Profit + Interest',0],
-['Which formula calculates the cash operating cycle?','Inventory days + Receivables days − Payables days','Inventory days − Receivables days + Payables days','Receivables days + Payables days','Inventory days × Payables days',0],
-['Which formula calculates the dividend payout ratio?','Dividend per share ÷ Earnings per share × 100','EPS ÷ Dividend per share × 100','Dividend ÷ Revenue × 100','Market price ÷ EPS',0],
-['Which formula calculates the accounting rate of return (ARR) in a simple average-investment method?','Average annual accounting profit ÷ Average investment × 100','Cash inflow ÷ Initial investment','NPV ÷ Cost × 100','Initial cost ÷ Annual profit',0]
-];
+
 const advancedPractical=[
 ['A project costs $100,000 and has present value of future net cash inflows of $118,000. What is NPV?','$18,000','-$18,000','$118,000','$100,000',0],
 ['Operating profit is $240,000 and capital employed is $1,200,000. ROCE?','20%','12%','24%','5%',0],
@@ -267,38 +285,7 @@ const advancedPractical=[
 ['A company has revenue $1,000,000 and profit after tax $80,000. Net profit margin?','8%','12.5%','80%','0.8%',0],
 ['A business has current assets $200,000, inventory $50,000 and current liabilities $100,000. Quick ratio?','1.5:1','2:1','0.5:1','1:1',0]
 ];
-function makeGeneratedFormulas(level){
- const beginner=[
-  ['A business has revenue {a} and cost of sales {b}. Calculate gross profit.',(a,b)=>a-b,'Revenue − Cost of sales'],
-  ['Current assets are {a} and current liabilities are {b}. Calculate working capital.',(a,b)=>a-b,'Current assets − Current liabilities'],
-  ['Fixed costs are {a} and contribution per unit is {b}. Calculate break-even units.',(a,b)=>a/b,'Fixed costs ÷ Contribution per unit'],
-  ['An asset costs {a}, has residual value {b}, and useful life {c} years. Find annual straight-line depreciation.',(a,b,c)=>(a-b)/c,'(Cost − Residual value) ÷ Useful life'],
-  ['Gross profit is {a} and revenue is {b}. Calculate gross profit margin.',(a,b)=>Math.round(a/b*100),'Gross profit ÷ Revenue × 100']
- ];
- const advanced=[
-  ['Operating profit is {a} and capital employed is {b}. Calculate ROCE (%).',(a,b)=>Math.round(a/b*100),'Operating profit ÷ Capital employed × 100'],
-  ['Debt is {a} and equity is {b}. Calculate debt-to-equity (%).',(a,b)=>Math.round(a/b*100),'Debt ÷ Equity × 100'],
-  ['Receivables are {a} and annual credit sales are {b}. Calculate receivables days (365-day year).',(a,b)=>Math.round(a/b*365),'Receivables ÷ Credit sales × 365'],
-  ['Fixed costs are {a} and contribution-to-sales ratio is {b}%. Calculate break-even sales.',(a,b)=>Math.round(a/(b/100)),'Fixed costs ÷ Contribution-to-sales ratio'],
-  ['Finance costs are {a} and operating profit is {b}. Calculate interest cover.',(a,b)=>Math.round(b/a*10)/10,'Operating profit ÷ Finance costs']
- ];
- const templates=level==='Beginner'?beginner:advanced, out=[];
- for(let i=0;i<25;i++){
-  const t=templates[i%templates.length], a=(level==='Beginner'?1000:50000)+i*(level==='Beginner'?250:5000);
-  const b=t[0].includes('contribution per unit')?10+(i%5)*5:t[0].includes('residual')?200+(i%4)*100:t[0].includes('margin')?a*2:a*(level==='Beginner'?0.5:0.4);
-  const c=level==='Beginner'?3+(i%4):undefined;
-  let stem=t[0].replace('{a}',a.toLocaleString()).replace('{b}',b.toLocaleString()).replace('{c}',c);
-  let answer=t[1](a,b,c); if(t[0].includes('margin')) answer=Math.round(answer);
-  const ansText=Number.isInteger(answer)?answer.toLocaleString():answer.toFixed(1);
-  const unit=t[0].includes('days')?' days':t[0].includes('years')?' years':t[0].includes('units')?' units':t[0].includes('cover')?' times':t[0].includes('sales.')?'':'';
-  const correct=ansText+unit;
-  const n=Number(answer), choices=[n,n+ (Math.abs(n)*.2||2),Math.max(0,n-(Math.abs(n)*.2||2)),n*2].map(v=>(Number.isInteger(v)?Math.round(v):Math.round(v*10)/10).toLocaleString()+unit);
-  const unique=[...new Set(choices)]; while(unique.length<4)unique.push((n+unique.length*3+1).toLocaleString()+unit);
-  const opts=unique.slice(0,4); let idx=opts.indexOf(correct); if(idx<0){opts[0]=correct;idx=0;}
-  out.push(q(stem+' ('+t[2]+')',...opts,idx,F));
- }
- return out;
-}
+
 function makeGeneratedPractical(level){
  const out=[];
  for(let i=0;i<25;i++){
@@ -306,80 +293,270 @@ function makeGeneratedPractical(level){
   if(level==='Beginner'){
    a=10000+i*1000;b=3000+i*250;
    switch(i%5){
-    case 0: stem=`A business has assets of $${a.toLocaleString()} and liabilities of $${b.toLocaleString()}. What is equity?`;ans=a-b;break;
-    case 1: stem=`Sales are $${a.toLocaleString()} and cost of sales is $${b.toLocaleString()}. What is gross profit?`;ans=a-b;break;
-    case 2: stem=`Current assets are $${a.toLocaleString()} and current liabilities are $${b.toLocaleString()}. What is working capital?`;ans=a-b;break;
-    case 3: stem=`Opening inventory is $${b.toLocaleString()}, purchases are $${a.toLocaleString()} and closing inventory is $${Math.round(b/2).toLocaleString()}. Calculate cost of sales.`;ans=b+a-Math.round(b/2);break;
-    default: stem=`A business earns revenue of $${a.toLocaleString()} and incurs expenses of $${b.toLocaleString()}. Calculate profit.`;ans=a-b;
+    case 0:
+     stem=`A business has assets of $${a.toLocaleString()} and liabilities of $${b.toLocaleString()}. What is equity?`;
+     ans=a-b;break;
+    case 1:
+     stem=`Sales are $${a.toLocaleString()} and cost of sales is $${b.toLocaleString()}. What is gross profit?`;
+     ans=a-b;break;
+    case 2:
+     stem=`Current assets are $${a.toLocaleString()} and current liabilities are $${b.toLocaleString()}. What is working capital?`;
+     ans=a-b;break;
+    case 3:
+     stem=`Opening inventory is $${b.toLocaleString()}, purchases are $${a.toLocaleString()} and closing inventory is $${Math.round(b/2).toLocaleString()}. Calculate cost of sales.`;
+     ans=b+a-Math.round(b/2);break;
+    default:
+     stem=`A business earns revenue of $${a.toLocaleString()} and incurs expenses of $${b.toLocaleString()}. Calculate profit.`;
+     ans=a-b;
    }
   }else{
    a=100000+i*10000;b=40000+i*4000;
    switch(i%5){
-    case 0: stem=`Operating profit is $${a.toLocaleString()} and capital employed is $${(a*5).toLocaleString()}. Calculate ROCE.`;ans=20;unit='%';break;
-    case 1: stem=`Current assets are $${a.toLocaleString()} and current liabilities are $${b.toLocaleString()}. Calculate the current ratio.`;ans=Math.round(a/b*100)/100;unit=':1';break;
-    case 2: stem=`Annual credit sales are $${(a*10).toLocaleString()} and receivables are $${a.toLocaleString()}. Calculate receivables days using 365 days.`;ans=36.5;unit=' days';break;
-    case 3: stem=`Fixed costs are $${a.toLocaleString()} and contribution-to-sales ratio is 40%. Calculate break-even sales.`;ans=a/0.4;break;
-    default: stem=`A project costs $${a.toLocaleString()} and has present value of inflows of $${(a+b).toLocaleString()}. Calculate NPV.`;ans=b;
+    case 0:
+     stem=`Operating profit is $${a.toLocaleString()} and capital employed is $${(a*5).toLocaleString()}. Calculate ROCE.`;
+     ans=20;unit='%';break;
+    case 1:
+     stem=`Current assets are $${a.toLocaleString()} and current liabilities are $${b.toLocaleString()}. Calculate the current ratio.`;
+     ans=Math.round(a/b*100)/100;unit=':1';break;
+    case 2:
+     stem=`Annual credit sales are $${(a*10).toLocaleString()} and receivables are $${a.toLocaleString()}. Calculate receivables days using 365 days.`;
+     ans=36.5;unit=' days';break;
+    case 3:
+     stem=`Fixed costs are $${a.toLocaleString()} and contribution-to-sales ratio is 40%. Calculate break-even sales.`;
+     ans=a/0.4;break;
+    default:
+     stem=`A project costs $${a.toLocaleString()} and has present value of inflows of $${(a+b).toLocaleString()}. Calculate NPV.`;
+     ans=b;
    }
   }
   const format=v=>Number.isInteger(v)?v.toLocaleString():v.toFixed(2);
-  const correct=format(ans)+unit, delta=Math.max(1,Math.round(Math.abs(ans)*.2*100)/100);
+  const correct=format(ans)+unit;
+  const delta=Math.max(1,Math.round(Math.abs(ans)*.2*100)/100);
   const opts=[correct,format(ans+delta)+unit,format(Math.max(0,ans-delta))+unit,format(ans*2)+unit];
   out.push(q(stem,...opts,0,P));
  }
  return out;
 }
-// Each level contains 50 theory and 50 practical questions. Formula-recall questions are excluded.
-const beginnerBank=[...makeTheory(beginnerTheory),...makeTheory(beginnerPractical),...makeGeneratedPractical('Beginner')];
-const advancedBank=[...makeTheory(advancedTheory),...makeTheory(advancedPractical),...makeGeneratedPractical('Advanced')];
+
+// Each level contains 50 theory and 50 practical questions.
+const beginnerBank=[
+ ...makeTheory(beginnerTheory),
+ ...makeTheory(beginnerPractical),
+ ...makeGeneratedPractical('Beginner')
+];
+const advancedBank=[
+ ...makeTheory(advancedTheory),
+ ...makeTheory(advancedPractical),
+ ...makeGeneratedPractical('Advanced')
+];
+
 beginnerBank.forEach((item,i)=>item.type=i<50?T:P);
 advancedBank.forEach((item,i)=>item.type=i<50?T:P);
+
 let level='',questions=[],answers=[],questionIndex=0,secondsLeft=1800,timerId=null,finished=false;
 const letters=['A','B','C','D'];
-function shuffle(arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function shuffleOptions(item){const indexed=item.o.map((option,index)=>({option,index}));const mixed=shuffle(indexed);return {...item,o:mixed.map(x=>x.option),ans:mixed.findIndex(x=>x.index===item.ans)};}
+
+function shuffle(arr){
+ const a=arr.slice();
+ for(let i=a.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+
+function shuffleOptions(item){
+ const indexed=item.o.map((option,index)=>({option,index}));
+ const mixed=shuffle(indexed);
+ return {
+  ...item,
+  o:mixed.map(x=>x.option),
+  ans:mixed.findIndex(x=>x.index===item.ans)
+ };
+}
+
 function startTest(selected){
- const name=document.getElementById('candidate').value.trim();if(!name){alert('Please enter the candidate name.');return;}
- level=selected;const bank=level==='Beginner'?beginnerBank:advancedBank;
+ const name=document.getElementById('candidate').value.trim();
+ if(!name){
+  alert('Please enter the candidate name.');
+  return;
+ }
+ level=selected;
+ const bank=level==='Beginner'?beginnerBank:advancedBank;
  const theoryPool=bank.filter(x=>x.type===T);
- const chosen=[...shuffle(theoryPool).slice(0,16),...shuffle(bank.filter(x=>x.type===P)).slice(0,4)];
- questions=shuffle(chosen).map(shuffleOptions);answers=Array(20).fill(null);questionIndex=0;secondsLeft=1800;finished=false;
- document.getElementById('home').classList.add('hidden');document.getElementById('test').classList.remove('hidden');
- document.getElementById('levelLabel').textContent=level+' Test';renderQuestion();updateTimer();
- timerId=setInterval(()=>{secondsLeft--;updateTimer();if(secondsLeft<=0)finishTest(true);},1000);
+ const chosen=[
+  ...shuffle(theoryPool).slice(0,16),
+  ...shuffle(bank.filter(x=>x.type===P)).slice(0,4)
+ ];
+ questions=shuffle(chosen).map(shuffleOptions);
+ answers=Array(20).fill(null);
+ questionIndex=0;
+ secondsLeft=1800;
+ finished=false;
+
+ document.getElementById('home').classList.add('hidden');
+ document.getElementById('test').classList.remove('hidden');
+ document.getElementById('levelLabel').textContent=level+' Test';
+
+ renderQuestion();
+ updateTimer();
+
+ timerId=setInterval(()=>{
+  secondsLeft--;
+  updateTimer();
+  if(secondsLeft<=0)finishTest(true);
+ },1000);
 }
-function updateTimer(){const m=Math.floor(secondsLeft/60),s=secondsLeft%60;document.getElementById('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+function updateTimer(){
+ const m=Math.floor(secondsLeft/60);
+ const s=secondsLeft%60;
+ document.getElementById('timer').textContent=
+  String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ }[c]));
+}
+
 function renderQuestion(){
- const qn=questions[questionIndex];let html=`<div><span class="tag">${qn.type==='Practical'?'Practical':'Theory'}</span></div><div class="question">${questionIndex+1}. ${escapeHTML(qn.s)}</div>`;
+ const qn=questions[questionIndex];
+ let html=`<div><span class="tag">${qn.type==='Practical'?'Practical':'Theory'}</span></div>
+ <div class="question">${questionIndex+1}. ${escapeHTML(qn.s)}</div>`;
+
  if(qn.code)html+=`<pre class="code">${escapeHTML(qn.code)}</pre>`;
- qn.o.forEach((opt,i)=>{html+=`<button class="option${answers[questionIndex]===i?' selected':''}" onclick="selectAnswer(${i})">${letters[i]}. ${escapeHTML(opt)}</button>`;});
- document.getElementById('questionArea').innerHTML=html;document.getElementById('questionCount').textContent=`Question ${questionIndex+1} of 20`;
- document.getElementById('progressFill').style.width=((questionIndex+1)/20*100)+'%';document.getElementById('prevBtn').disabled=questionIndex===0;
- document.getElementById('nextBtn').textContent=questionIndex===19?'Finish':'Next';document.getElementById('typeLabel').textContent=qn.type+' Questions';
+
+ qn.o.forEach((opt,i)=>{
+  html+=`<button class="option${answers[questionIndex]===i?' selected':''}" onclick="selectAnswer(${i})">${letters[i]}. ${escapeHTML(opt)}</button>`;
+ });
+
+ document.getElementById('questionArea').innerHTML=html;
+ document.getElementById('questionCount').textContent=`Question ${questionIndex+1} of 20`;
+ document.getElementById('progressFill').style.width=((questionIndex+1)/20*100)+'%';
+ document.getElementById('prevBtn').disabled=questionIndex===0;
+ document.getElementById('nextBtn').textContent=questionIndex===19?'Finish':'Next';
+ document.getElementById('typeLabel').textContent=qn.type+' Questions';
 }
-function selectAnswer(i){answers[questionIndex]=i;renderQuestion();}
-function moveQuestion(dir){const n=questionIndex+dir;if(n<0)return;if(n>=20){finishTest(false);return;}questionIndex=n;renderQuestion();}
+
+function selectAnswer(i){
+ answers[questionIndex]=i;
+ renderQuestion();
+}
+
+function moveQuestion(dir){
+ const n=questionIndex+dir;
+ if(n<0)return;
+ if(n>=20){
+  finishTest(false);
+  return;
+ }
+ questionIndex=n;
+ renderQuestion();
+}
+
 function finishTest(auto){
- if(finished)return;finished=true;if(timerId)clearInterval(timerId);
- let correct=0,stats={Theory:{right:0,total:0},Practical:{right:0,total:0}};
- questions.forEach((qn,i)=>{const category=qn.type==='Practical'?'Practical':'Theory';stats[category].total++;if(answers[i]===qn.ans){correct++;stats[category].right++;}});
- const score=Math.round(correct/20*100);document.getElementById('test').classList.add('hidden');document.getElementById('results').classList.remove('hidden');
- const name=document.getElementById('candidate').value.trim(),cls=document.getElementById('candidateClass').value.trim();
- document.getElementById('candidateInfo').textContent='Candidate: '+name+(cls?' | Class / Qualification: '+cls:'')+' | Test: '+level;
- document.getElementById('overallScore').textContent=`Overall Score: ${correct}/20 (${score}%)`;
- const pass=score>=50;const band=proficiencyLevel(score);document.getElementById('assessment').innerHTML=`<p class="${pass?'pass':'fail'}">${pass?'PASS':'NOT PASSED'}${auto?' — Time expired':''}</p><p><strong>Proficiency Level: ${band}</strong></p><p>${assessmentText(score)}</p>`;
- document.getElementById('scoreGrid').innerHTML=Object.entries(stats).map(([label,v])=>`<div class="scorecard">${label}<strong>${Math.round(v.right/v.total*100)}%</strong><span>${v.right} correct of ${v.total}</span></div>`).join('')+`<div class="scorecard">Overall<strong>${score}/100</strong><span>${correct} correct of 20</span></div>`;
+ if(finished)return;
+ finished=true;
+ if(timerId)clearInterval(timerId);
+
+ let correct=0;
+ let stats={
+  Theory:{right:0,total:0},
+  Practical:{right:0,total:0}
+ };
+
+ questions.forEach((qn,i)=>{
+  const category=qn.type==='Practical'?'Practical':'Theory';
+  stats[category].total++;
+  if(answers[i]===qn.ans){
+   correct++;
+   stats[category].right++;
+  }
+ });
+
+ const score=Math.round(correct/20*100);
+
+ document.getElementById('test').classList.add('hidden');
+ document.getElementById('results').classList.remove('hidden');
+
+ const name=document.getElementById('candidate').value.trim();
+ const cls=document.getElementById('candidateClass').value.trim();
+
+ document.getElementById('candidateInfo').textContent=
+  'Candidate: '+name+
+  (cls?' | Class / Qualification: '+cls:'')+
+  ' | Test: '+level;
+
+ document.getElementById('overallScore').textContent=
+  `Overall Score: ${correct}/20 (${score}%)`;
+
+ const pass=score>=50;
+ const band=proficiencyLevel(score);
+
+ document.getElementById('assessment').innerHTML=
+  `<p class="${pass?'pass':'fail'}">${pass?'PASS':'NOT PASSED'}${auto?' — Time expired':''}</p>
+  <p><strong>Proficiency Level: ${band}</strong></p>
+  <p>${assessmentText(score)}</p>`;
+
+ document.getElementById('scoreGrid').innerHTML=
+  Object.entries(stats).map(([label,v])=>
+   `<div class="scorecard">${label}
+   <strong>${Math.round(v.right/v.total*100)}%</strong>
+   <span>${v.right} correct of ${v.total}</span></div>`
+  ).join('')+
+  `<div class="scorecard">Overall
+  <strong>${score}/100</strong>
+  <span>${correct} correct of 20</span></div>`;
 }
-function proficiencyLevel(p){if(p>=90)return 'Expert';if(p>=80)return 'Advanced';if(p>=70)return 'Upper Intermediate';if(p>=60)return 'Intermediate';if(p>=50)return 'Basic';return 'Foundation / Needs Improvement';}
-function assessmentText(p){if(p>=90)return 'Demonstrates exceptional command of accounting and finance concepts and their application.';if(p>=80)return 'Demonstrates strong accounting and finance knowledge with a high level of understanding.';if(p>=70)return 'Demonstrates good knowledge and the ability to apply many accounting and finance concepts.';if(p>=60)return 'Demonstrates a reasonable working knowledge but would benefit from further practice.';if(p>=50)return 'Demonstrates basic knowledge of accounting and finance; further study is recommended.';return 'The candidate should strengthen foundational accounting and finance concepts before progressing.';}
+
+function proficiencyLevel(p){
+ if(p>=90)return 'Expert';
+ if(p>=80)return 'Advanced';
+ if(p>=70)return 'Upper Intermediate';
+ if(p>=60)return 'Intermediate';
+ if(p>=50)return 'Basic';
+ return 'Foundation / Needs Improvement';
+}
+
+function assessmentText(p){
+ if(p>=90)return 'Demonstrates exceptional command of accounting and finance concepts and their application.';
+ if(p>=80)return 'Demonstrates strong accounting and finance knowledge with a high level of understanding.';
+ if(p>=70)return 'Demonstrates good knowledge and the ability to apply many accounting and finance concepts.';
+ if(p>=60)return 'Demonstrates a reasonable working knowledge but would benefit from further practice.';
+ if(p>=50)return 'Demonstrates basic knowledge of accounting and finance; further study is recommended.';
+ return 'The candidate should strengthen foundational accounting and finance concepts before progressing.';
+}
+
 function showReview(){
- const box=document.getElementById('review');box.classList.remove('hidden');let html='<h2>Answer Review</h2>';
- questions.forEach((qn,i)=>{const ok=answers[i]===qn.ans;html+=`<div class="reviewitem"><span class="tag">${qn.type}</span><p><strong>Q${i+1}. ${escapeHTML(qn.s)}</strong></p>`;
- if(answers[i]===null)html+='<p class="fail">Not answered</p>';
- qn.o.forEach((opt,j)=>{const mark=j===qn.ans?' ✓ Correct answer':j===answers[i]?' ✗ Your answer':'';html+=`<div>${letters[j]}. ${escapeHTML(opt)}${mark}</div>`;});
- html+=`<p class="${ok?'pass':'fail'}">${ok?'Correct':'Incorrect'}</p></div>`;});
- box.innerHTML=html;box.scrollIntoView({behavior:'smooth'});
+ const box=document.getElementById('review');
+ box.classList.remove('hidden');
+ let html='<h2>Answer Review</h2>';
+
+ questions.forEach((qn,i)=>{
+  const ok=answers[i]===qn.ans;
+  html+=`<div class="reviewitem">
+  <span class="tag">${qn.type}</span>
+  <p><strong>Q${i+1}. ${escapeHTML(qn.s)}</strong></p>`;
+
+  if(answers[i]===null)html+='<p class="fail">Not answered</p>';
+
+  qn.o.forEach((opt,j)=>{
+   const mark=j===qn.ans?' ✓ Correct answer':j===answers[i]?' ✗ Your answer':'';
+   html+=`<div>${letters[j]}. ${escapeHTML(opt)}${mark}</div>`;
+  });
+
+  html+=`<p class="${ok?'pass':'fail'}">${ok?'Correct':'Incorrect'}</p></div>`;
+ });
+
+ box.innerHTML=html;
+ box.scrollIntoView({behavior:'smooth'});
 }
 </script>
-</body></html>
+</body>
+</html>
